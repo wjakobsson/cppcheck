@@ -368,7 +368,7 @@ void Preprocessor::createDirectives(const simplecpp::TokenList &tokens, std::lis
         for (const simplecpp::Token *tok2 = tok; tok2 && tok2->location.line == directive.linenr; tok2 = tok2->next) {
             if (tok2->comment)
                 continue;
-            if (!directive.str.empty() && (tok2->location.col > tok2->previous->location.col + tok2->previous->str().size()))
+            if (!directive.str.empty() && directive.str != "#" && (tok2->location.col > tok2->previous->location.col + tok2->previous->str().size()))
                 directive.str += ' ';
             if (directive.str == "#" && tok2->str() == "file")
                 directive.str += "include";
