@@ -528,6 +528,7 @@ private:
         TEST_CASE(testDirectiveIncludeTypes);
         TEST_CASE(testDirectiveIncludeLocations);
         TEST_CASE(testDirectiveIncludeComments);
+        TEST_CASE(testDirectiveSpaceAfterHash);
         TEST_CASE(testDirectiveRelativePath);
 
         TEST_CASE(funcnameInParenthesis1); // #13554
@@ -9431,6 +9432,28 @@ private:
                                 "    <directive file=\"test.c\" linenr=\"3\" str=\"#endif\">\n"
                                 "      <token column=\"1\" str=\"#\"/>\n"
                                 "      <token column=\"2\" str=\"endif\"/>\n"
+                                "    </directive>\n"
+                                "  </directivelist>\n"
+                                "  <tokenlist>\n"
+                                "  </tokenlist>\n";
+
+        std::ostringstream ostr;
+        directiveDump(filedata, ostr);
+        ASSERT_EQUALS(dumpdata, ostr.str());
+    }
+
+    void testDirectiveSpaceAfterHash() {
+        const char filedata[] = "# ifdef A\n"
+                                "#  /* comment */ endif\n";
+        const char dumpdata[] = "  <directivelist>\n"
+                                "    <directive file=\"test.c\" linenr=\"1\" str=\"#ifdef A\">\n"
+                                "      <token column=\"1\" str=\"#\"/>\n"
+                                "      <token column=\"3\" str=\"ifdef\"/>\n"
+                                "      <token column=\"9\" str=\"A\"/>\n"
+                                "    </directive>\n"
+                                "    <directive file=\"test.c\" linenr=\"2\" str=\"#endif\">\n"
+                                "      <token column=\"1\" str=\"#\"/>\n"
+                                "      <token column=\"18\" str=\"endif\"/>\n"
                                 "    </directive>\n"
                                 "  </directivelist>\n"
                                 "  <tokenlist>\n"
